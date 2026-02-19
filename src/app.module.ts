@@ -1,10 +1,18 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ClientsModule, Transport } from '@nestjs/microservices';
+import { EchoModule } from './microservices/echo.module';
+import { TCP_MICROSERVICE_PORT } from './microservices/constants';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    EchoModule,
+    ClientsModule.register([
+      {
+        name: 'ECHO_SERVICE',
+        transport: Transport.TCP,
+        options: { host: 'localhost', port: TCP_MICROSERVICE_PORT },
+      },
+    ]),
+  ],
 })
 export class AppModule {}
